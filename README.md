@@ -55,7 +55,7 @@ It writes your answers into `search-queries.md` and the board's CONFIG and PROFI
 
 ### Publishing by hand instead
 
-If you'd rather not use `/board-setup`: edit CONFIG and PROFILE at the top of `board/index.html` (the shipped values belong to a made-up "Alex Example"), replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `sample`, `db` and `downloads` capabilities, and add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
+If you'd rather not use `/board-setup`: edit CONFIG and PROFILE at the top of `board/index.html` (the shipped values belong to a made-up "Alex Example"), set `setupDone: true` so the board stops asking you to run `/board-setup`, replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `sample`, `db` and `downloads` capabilities, and add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
 
 ## 4. Fill it
 

@@ -44,7 +44,7 @@ Ask in this order, **one group at a time**, and wait for each answer. For anythi
 ## Write the answers
 
 1. **search-queries.md:** replace every placeholder. Rewrite the Priority categories from their target roles and domains. Delete query lines that no longer fit. Afterwards, `grep -n '{[A-Z_0-9]*}'` must print nothing.
-2. **Board CONFIG** (top of the script in `board/index.html`): set `name`, `fileName` (name without spaces), `location`, `remoteRegion`, `salaryFloor`, `targetRoles`, `domains`, `dealBreakers`, `excluded` (lowercase names).
+2. **Board CONFIG** (top of the script in `board/index.html`): set `setupDone: true`, `name`, `fileName` (name without spaces), `location`, `remoteRegion`, `salaryFloor`, `targetRoles`, `domains`, `dealBreakers`, `excluded` (lowercase names).
 3. **Board PROFILE:** replace the sample "Alex Example" profile with the facts from `01-candidate-profile.md` and their CV. Facts only, no invented metrics. Show it to the user and get a yes before saving.
 4. Show the user a short summary of the filters and ask them to confirm.
 

@@ -102,6 +102,7 @@ a{color:var(--ink);text-underline-offset:3px;font-weight:500}
 // Everything below is SAMPLE data for a made-up person.
 // ─────────────────────────────────────────────────────────────
 const CONFIG={
+  setupDone:false,                     // /board-setup sets this to true
   name:'Alex Example',                 // shown in documents
   fileName:'AlexExample',              // PDF names: <fileName>-CV-<Company>.pdf
   location:'Lisbon, Portugal',         // where you live
@@ -148,7 +149,7 @@ function renderList(){
   const list=jobs.filter(inFilter);
   $('#sN').textContent=jobs.length;$('#sTop').textContent=jobs.filter(j=>j.score>=75).length;
   $('#sApp').textContent=jobs.filter(j=>LIVE.includes(statusOf(work[j.id]))).length;
-  if(!jobs.length){$('#jobs').innerHTML='<p class="empty">No jobs yet. Ask Claude to run a scan (see the board-sync skill), or <button type="button" class="btn" id="seedBtn">load 5 sample jobs</button> to try the board.</p>';return}
+  if(!jobs.length){$('#jobs').innerHTML=CONFIG.setupDone?'<p class="empty">No jobs yet. In Claude Code, run <code>/scrape</code>, then ask Claude to sync the results to the board. Or <button type="button" class="btn" id="seedBtn">load 5 sample jobs</button> to try it.</p>':'<p class="empty"><b>Set up your board first.</b> Open Claude Code in your ai-job-search folder and run <code>/board-setup</code>. Claude asks your location and scan filters, adds your profile, and connects this board to your scans.<br><br>Just looking? <button type="button" class="btn" id="seedBtn">Load 5 sample jobs</button></p>';return}
   if(!list.length){$('#jobs').innerHTML='<p class="empty">Nothing matches this filter.</p>';return}
   $('#jobs').innerHTML=list.map(j=>{const w=work[j.id]||{};const S=statusOf(w),dt=w[{Applied:'appliedOn',Interviewing:'interviewOn',Offer:'offerOn',Rejected:'rejectedOn'}[S]]||'';const st=S!=='New'?`<span class="tag${LIVE.includes(S)?' ok':''}${S==='Rejected'||S==='Not interested'?' warn':''}">${esc(S)}${dt?' '+esc(dt):''}</span>`:'';
     const flag=j.flag?`<span class="tag warn">${esc(j.flag)}</span>`:'';
