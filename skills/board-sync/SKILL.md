@@ -44,8 +44,7 @@ jobs into it without touching anything the user has done on the board.
    `Stretch`, `Below pay floor`, `US-only`, `date unknown`.
 7. **Ids:** a short slug such as `<company>-<title>` in lowercase with dashes.
    `scanned` is today's date (YYYY-MM-DD). `source` is the board name.
-8. **Remove sample jobs** (`jobs/sample-*`) the first time real jobs are written,
-   if the user loaded them.
+8. **Sample jobs** are built into the board and only show while `jobs/` is empty and `setupDone` is false. They are never in the database, so there's nothing to remove. If the user drafted anything on a sample, delete its `work/sample-*` doc the first time you write real jobs.
 9. **Sources dialog:** when you add or drop a board in `search-queries.md`, rewrite
    `meta/sources` to match and set `updated` to today.
 
