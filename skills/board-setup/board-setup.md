@@ -10,7 +10,7 @@ Set up the job-hunt-board add-on for this user. Run it after ai-job-search's `/s
 
 1. Read `CLAUDE.md`, `.claude/skills/job-application-assistant/01-candidate-profile.md` and `04-job-evaluation.md`. Note what they already say about location, languages, salary, target roles, domains and deal-breakers.
 2. Read `.claude/skills/job-scraper/search-queries.md` and list every `{PLACEHOLDER}` still in it.
-3. Find the board file: `board/index.html` in the job-hunt-board folder. Ask for its path if you can't find it.
+3. The board file is `board/index.html` in this ai-job-search folder (install.sh put it there). If it's missing, tell the user to run job-hunt-board's `install.sh` again. Never edit a copy inside a cloned job-hunt-board repo: that folder is a public git clone.
 
 ## Ask the user
 
@@ -44,13 +44,13 @@ Ask in this order, **one group at a time**, and wait for each answer. For anythi
 ## Write the answers
 
 1. **search-queries.md:** replace every placeholder. Rewrite the Priority categories from their target roles and domains. Delete query lines that no longer fit. Afterwards, `grep -n '{[A-Z_0-9]*}'` must print nothing.
-2. **Board CONFIG** (top of the script in `board/index.html`): set `setupDone: true`, `name`, `fileName` (name without spaces), `location`, `remoteRegion`, `salaryFloor`, `targetRoles`, `domains`, `dealBreakers`, `excluded` (lowercase names).
+2. **Board CONFIG** (top of the script in `./board/index.html`): set `setupDone: true`, `name`, `fileName` (name without spaces), `location`, `remoteRegion`, `salaryFloor`, `targetRoles`, `domains`, `dealBreakers`, `excluded` (lowercase names).
 3. **Board PROFILE:** replace the sample "Alex Example" profile with the facts from `01-candidate-profile.md` and their CV. Facts only, no invented metrics. Show it to the user and get a yes before saving.
 4. Show the user a short summary of the filters and ask them to confirm.
 
 ## Publish
 
-1. Publish `board/index.html` as a Claude artifact with the `sample`, `db` and `downloads` capabilities.
+1. Publish `./board/index.html` as a Claude artifact with the `sample`, `db` and `downloads` capabilities.
 2. Write `meta/sources` to its database: the boards from Search Sites as `groups`, the scan filters as plain sentences in `filters`, today's date in `updated`.
 3. Add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
 4. Tell the user the board's link and that `/scrape`, followed by "sync the results to the board", fills it.

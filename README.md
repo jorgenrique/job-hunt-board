@@ -6,7 +6,7 @@ It's an add-on to **[ai-job-search](https://github.com/MadsLorentzen/ai-job-sear
 
 | Add-on | What it does |
 |---|---|
-| `board/index.html` | The board itself, a single-file Claude artifact |
+| `board/index.html` | The board itself, a single-file Claude artifact. Installed into `ai-job-search/board/` |
 | `skills/job-scraper/search-queries.md` | Search queries and scan filters tuned for design roles (LinkedIn, Wellfound, applicant-tracking sites, your local board). Location is set by placeholders, not hard-coded. |
 | `skills/board-setup/` | The `/board-setup` command: Claude asks your location and scan filters, fills in the queries and the board, and publishes it |
 | `skills/board-sync/` | Tells Claude how to push scan results into the board without touching your drafts |
@@ -34,11 +34,28 @@ cd job-hunt-board
 ./install.sh /path/to/ai-job-search
 ```
 
-`install.sh` copies `/board-setup` into `.claude/commands/`, `board-sync` into `.claude/skills/`, and replaces `.claude/skills/job-scraper/search-queries.md`. Your old copy is kept as `search-queries.md.before-job-hunt-board`.
+`install.sh` copies everything into your ai-job-search folder. After that you can delete the `job-hunt-board` clone, because nothing runs from it.
+
+```
+ai-job-search/
+├── CLAUDE.md                          ← your profile, plus the board's link after setup
+├── board/
+│   └── index.html                     ← your board (new; kept out of git)
+└── .claude/
+    ├── commands/
+    │   └── board-setup.md             ← the /board-setup command (new)
+    └── skills/
+        ├── board-sync/SKILL.md        ← pushes scan results to the board (new)
+        └── job-scraper/
+            ├── search-queries.md      ← replaced; /board-setup fills it in
+            └── search-queries.md.before-job-hunt-board   ← your old copy
+```
+
+Everything personal lives in one folder. `install.sh` adds `board/` to that folder's local git exclude list (`.git/info/exclude`), so your filled-in profile can't be committed by accident. If you run `install.sh` again to update, it keeps your board and your filled-in `search-queries.md`, and saves the new versions beside them as `index.new.html` and `search-queries.new.md`.
 
 ## 3. Run `/board-setup`
 
-Open Claude Code in your ai-job-search folder and run:
+Open Claude Code in your ai-job-search folder (not the job-hunt-board clone) and run:
 
 ```
 /board-setup
@@ -55,7 +72,7 @@ It writes your answers into `search-queries.md` and the board's CONFIG and PROFI
 
 ### Publishing by hand instead
 
-If you'd rather not use `/board-setup`: edit CONFIG and PROFILE at the top of `board/index.html` (the shipped values belong to a made-up "Alex Example"), set `setupDone: true` so the board stops asking you to run `/board-setup`, replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `sample`, `db` and `downloads` capabilities, and add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
+If you'd rather not use `/board-setup`: edit CONFIG and PROFILE at the top of `ai-job-search/board/index.html` (the shipped values belong to a made-up "Alex Example"), set `setupDone: true` so the board stops asking you to run `/board-setup`, replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `sample`, `db` and `downloads` capabilities, and add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
 
 ## 4. Fill it
 
@@ -69,7 +86,7 @@ then ask *"sync the results to the board"*. The `board-sync` skill applies the f
 
 ## Privacy
 
-Your profile, drafts and statuses live in your own artifact's database and in your local ai-job-search folder. Nothing in this repo is personal: the jobs, profile and companies are fake. Don't commit your filled-in `index.html` back to a public fork.
+Your profile, drafts and statuses live in your own artifact's database and in your local ai-job-search folder, where `board/` is excluded from git. Nothing in this repo is personal: the jobs, profile and companies are fake. If you fork this repo, edit the board in ai-job-search, not in your fork.
 
 ## Notes on the sources
 

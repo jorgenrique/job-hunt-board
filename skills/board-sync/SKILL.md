@@ -2,7 +2,7 @@
 name: board-sync
 description: >
   Push scan results from /scrape (or a browser scan) into your Job hunt board, the
-  Claude artifact in board/index.html. Use after a scan, or when the user says
+  Claude artifact made from ai-job-search's board/index.html. Use after a scan, or when the user says
   "update the board", "add these jobs to the board", "sync the board".
 ---
 
@@ -13,7 +13,7 @@ jobs into it without touching anything the user has done on the board.
 
 ## Setup (once)
 
-1. Publish `board/index.html` as an artifact in Claude (see the README).
+1. Run `/board-setup`. It publishes `board/index.html` (in your ai-job-search folder) as an artifact and saves its slug.
 2. Copy the artifact's slug (the UUID in its URL) into your `CLAUDE.md`:
    `Job hunt board artifact: <slug>`
 3. You need the Claude artifacts connector, which gives the `db_get`, `db_list`,

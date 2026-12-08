@@ -12,9 +12,34 @@ cp "$HERE/skills/board-setup/board-setup.md" "$TARGET/.claude/commands/board-set
 cp "$HERE/skills/board-sync/SKILL.md" "$TARGET/.claude/skills/board-sync/SKILL.md"
 
 SQ="$TARGET/.claude/skills/job-scraper/search-queries.md"
-if [ -f "$SQ" ] && [ ! -f "$SQ.before-job-hunt-board" ]; then cp "$SQ" "$SQ.before-job-hunt-board"; fi
-cp "$HERE/skills/job-scraper/search-queries.md" "$SQ"
+if [ -f "$SQ.before-job-hunt-board" ]; then
+  # Installed before: don't overwrite the filters /board-setup filled in.
+  cp "$HERE/skills/job-scraper/search-queries.md" "${SQ%.md}.new.md"
+  echo "Kept your search-queries.md (new version saved as search-queries.new.md)."
+else
+  [ -f "$SQ" ] && cp "$SQ" "$SQ.before-job-hunt-board"
+  cp "$HERE/skills/job-scraper/search-queries.md" "$SQ"
+fi
 
-echo "Installed. Next:"
-echo "  Open Claude Code in $TARGET and run /board-setup. It asks your scan filters and location, then publishes the board."
-echo "  Your previous search-queries.md is saved as search-queries.md.before-job-hunt-board"
+# The board holds your profile once /board-setup fills it in, so it lives in
+# ai-job-search (not in this clone) and is kept out of git.
+mkdir -p "$TARGET/board"
+if [ -f "$TARGET/board/index.html" ]; then
+  echo "Kept your existing board at $TARGET/board/index.html (new version saved as index.new.html)."
+  cp "$HERE/board/index.html" "$TARGET/board/index.new.html"
+else
+  cp "$HERE/board/index.html" "$TARGET/board/index.html"
+fi
+if [ -d "$TARGET/.git" ]; then
+  EX="$TARGET/.git/info/exclude"; mkdir -p "$(dirname "$EX")"; touch "$EX"
+  grep -qxF "board/" "$EX" || printf '\n# job-hunt-board: personal board, never commit\nboard/\n' >> "$EX"
+fi
+
+echo "Installed into $TARGET:"
+echo "  board/index.html                     your board (kept out of git)"
+echo "  .claude/commands/board-setup.md      the /board-setup command"
+echo "  .claude/skills/board-sync/           pushes scan results to the board"
+echo "  .claude/skills/job-scraper/search-queries.md   (old copy saved as .before-job-hunt-board)"
+echo ""
+echo "Next: open Claude Code in $TARGET and run /board-setup."
+echo "You can delete this job-hunt-board folder now; everything you need is in ai-job-search."
