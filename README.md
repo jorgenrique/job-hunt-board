@@ -25,7 +25,7 @@ cd job-hunt-board
 
 ```
 job-hunt-board/                         ← this repo: the public template
-├── README.md, install.sh, LICENSE
+├── README.md, install.sh, start.sh, LICENSE
 ├── board/index.html                    ← template only, don't edit
 ├── skills/                             ← template copies of the add-ons
 └── ai-job-search/                      ← your install (kept out of this repo's git)
@@ -44,17 +44,20 @@ Already have ai-job-search somewhere else? Run `./install.sh /path/to/ai-job-sea
 
 ## 2. Set up your profile
 
+Always start from the `job-hunt-board` folder:
+
 ```bash
-cd ai-job-search
-claude          # open Claude Code here: always work from this folder
+./start.sh      # opens Claude Code, ready for the job search
 /setup          # ai-job-search's own setup: profile, CLAUDE.md, scoring
 ```
+
+`start.sh` opens Claude Code inside `ai-job-search/`, because ai-job-search's tools, paths and permissions only work from there. You never need to `cd` into it yourself.
 
 Follow ai-job-search's [README](https://github.com/MadsLorentzen/ai-job-search#readme) if you get stuck. Finish `/setup` before going on, because the board and the scans score jobs against that profile.
 
 ## 3. Run `/board-setup`
 
-Still in `job-hunt-board/ai-job-search/`, run:
+In the same Claude Code session (or `./start.sh` again later), run:
 
 ```
 /board-setup
@@ -75,7 +78,7 @@ If you'd rather not use `/board-setup`: edit CONFIG and PROFILE at the top of `j
 
 ## 4. Fill it
 
-In Claude Code inside `job-hunt-board/ai-job-search/`:
+From `job-hunt-board/`, run `./start.sh`, then:
 
 ```
 /scrape

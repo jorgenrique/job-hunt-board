@@ -49,8 +49,11 @@ echo "  .claude/commands/board-setup.md      the /board-setup command"
 echo "  .claude/skills/board-sync/           pushes scan results to the board"
 echo "  .claude/skills/job-scraper/search-queries.md   (old copy saved as .before-job-hunt-board)"
 echo ""
-echo "Next:"
-echo "  cd \"$TARGET\""
-echo "  claude"
+echo "Next, from this folder:"
+if [ "$TARGET" = "$HERE/ai-job-search" ]; then
+  echo "  ./start.sh      (opens Claude Code in the right place)"
+else
+  echo "  cd \"$TARGET\" && claude"
+fi
 echo "  /setup          (ai-job-search's profile setup, skip if done)"
 echo "  /board-setup    (your location, scan filters and the board)"
