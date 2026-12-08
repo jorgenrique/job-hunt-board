@@ -2,60 +2,59 @@
 
 A ranked job shortlist for designers, built as a Claude artifact. Each job opens to its ad, a fit score with pros and cons, and three buttons: **draft a tailored CV and cover letter** (with a built-in reviewer pass), **prep the interview**, and **download PDFs**. Scans fill it from general job boards such as LinkedIn and Wellfound.
 
-It's an add-on to **[ai-job-search](https://github.com/MadsLorentzen/ai-job-search)** by Mads Lorentzen, which does the scraping, ranking and profile setup in Claude Code. This repo adds:
+It's built on **[ai-job-search](https://github.com/MadsLorentzen/ai-job-search)** by Mads Lorentzen, which does the scraping, ranking and profile setup in Claude Code. `install.sh` fetches it for you. This repo adds:
 
 | Add-on | What it does |
 |---|---|
-| `board/index.html` | The board itself, a single-file Claude artifact. Installed into `ai-job-search/board/` |
+| `board/index.html` | The board itself, a single-file Claude artifact (template; installed into `ai-job-search/board/`) |
 | `skills/job-scraper/search-queries.md` | Search queries and scan filters tuned for design roles (LinkedIn, Wellfound, applicant-tracking sites, your local board). Location is set by placeholders, not hard-coded. |
 | `skills/board-setup/` | The `/board-setup` command: Claude asks your location and scan filters, fills in the queries and the board, and publishes it |
 | `skills/board-sync/` | Tells Claude how to push scan results into the board without touching your drafts |
 
 > **Requires Claude.** The board uses Claude's artifact runtime for its AI features and its saved data. It won't work as a plain web page or on GitHub Pages.
 
-## 1. Install ai-job-search first
-
-Follow its [README](https://github.com/MadsLorentzen/ai-job-search#readme). In short:
-
-```bash
-git clone https://github.com/MadsLorentzen/ai-job-search.git
-cd ai-job-search
-claude          # open Claude Code here
-/setup          # builds your profile, CLAUDE.md and scoring
-```
-
-Finish `/setup` before going on. The board and the scans score jobs against that profile.
-
-## 2. Add this board and its skills
+## 1. Install
 
 ```bash
 git clone https://github.com/jorgenrique/job-hunt-board.git
 cd job-hunt-board
-./install.sh /path/to/ai-job-search
+./install.sh
 ```
 
-`install.sh` copies everything into your ai-job-search folder. After that you can delete the `job-hunt-board` clone, because nothing runs from it.
+`install.sh` clones [ai-job-search](https://github.com/MadsLorentzen/ai-job-search) into `job-hunt-board/ai-job-search/` and installs the board and its skills into it. You end up with one folder:
 
 ```
-ai-job-search/
-├── CLAUDE.md                          ← your profile, plus the board's link after setup
-├── board/
-│   └── index.html                     ← your board (new; kept out of git)
-└── .claude/
-    ├── commands/
-    │   └── board-setup.md             ← the /board-setup command (new)
-    └── skills/
-        ├── board-sync/SKILL.md        ← pushes scan results to the board (new)
-        └── job-scraper/
-            ├── search-queries.md      ← replaced; /board-setup fills it in
-            └── search-queries.md.before-job-hunt-board   ← your old copy
+job-hunt-board/                         ← this repo: the public template
+├── README.md, install.sh, LICENSE
+├── board/index.html                    ← template only, don't edit
+├── skills/                             ← template copies of the add-ons
+└── ai-job-search/                      ← your install (kept out of this repo's git)
+    ├── CLAUDE.md                       ← your profile, plus the board's link after setup
+    ├── board/index.html                ← YOUR board, filled in by /board-setup
+    └── .claude/
+        ├── commands/board-setup.md     ← the /board-setup command
+        └── skills/
+            ├── board-sync/SKILL.md     ← pushes scan results to the board
+            └── job-scraper/search-queries.md   ← your filters, filled in by /board-setup
 ```
 
-Everything personal lives in one folder. `install.sh` adds `board/` to that folder's local git exclude list (`.git/info/exclude`), so your filled-in profile can't be committed by accident. If you run `install.sh` again to update, it keeps your board and your filled-in `search-queries.md`, and saves the new versions beside them as `index.new.html` and `search-queries.new.md`.
+Everything personal lives in `ai-job-search/`. This repo's `.gitignore` excludes that whole folder, and `install.sh` also adds `board/` to ai-job-search's own exclude list, so your profile can't be committed from either repo.
+
+Already have ai-job-search somewhere else? Run `./install.sh /path/to/ai-job-search` to install into it instead. Running `install.sh` again to update keeps your board and your filled-in `search-queries.md`, and saves the new versions beside them as `index.new.html` and `search-queries.new.md`.
+
+## 2. Set up your profile
+
+```bash
+cd ai-job-search
+claude          # open Claude Code here: always work from this folder
+/setup          # ai-job-search's own setup: profile, CLAUDE.md, scoring
+```
+
+Follow ai-job-search's [README](https://github.com/MadsLorentzen/ai-job-search#readme) if you get stuck. Finish `/setup` before going on, because the board and the scans score jobs against that profile.
 
 ## 3. Run `/board-setup`
 
-Open Claude Code in your ai-job-search folder (not the job-hunt-board clone) and run:
+Still in `job-hunt-board/ai-job-search/`, run:
 
 ```
 /board-setup
@@ -72,11 +71,11 @@ It writes your answers into `search-queries.md` and the board's CONFIG and PROFI
 
 ### Publishing by hand instead
 
-If you'd rather not use `/board-setup`: edit CONFIG and PROFILE at the top of `ai-job-search/board/index.html` (the shipped values belong to a made-up "Alex Example"), set `setupDone: true` so the board stops asking you to run `/board-setup`, replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `sample`, `db` and `downloads` capabilities, and add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
+If you'd rather not use `/board-setup`: edit CONFIG and PROFILE at the top of `job-hunt-board/ai-job-search/board/index.html` (the shipped values belong to a made-up "Alex Example"), set `setupDone: true` so the board stops asking you to run `/board-setup`, replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `sample`, `db` and `downloads` capabilities, and add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
 
 ## 4. Fill it
 
-In Claude Code inside ai-job-search:
+In Claude Code inside `job-hunt-board/ai-job-search/`:
 
 ```
 /scrape
@@ -86,7 +85,7 @@ then ask *"sync the results to the board"*. The `board-sync` skill applies the f
 
 ## Privacy
 
-Your profile, drafts and statuses live in your own artifact's database and in your local ai-job-search folder, where `board/` is excluded from git. Nothing in this repo is personal: the jobs, profile and companies are fake. If you fork this repo, edit the board in ai-job-search, not in your fork.
+Your profile, drafts and statuses live in your own artifact's database and in `job-hunt-board/ai-job-search/`, which is excluded from git. Nothing in this repo is personal: the jobs, profile and companies are fake. Edit the board in `ai-job-search/board/`, never the template in `board/`.
 
 ## Notes on the sources
 

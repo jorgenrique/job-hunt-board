@@ -1,3 +1,6 @@
 .DS_Store
 node_modules/
 *.before-job-hunt-board
+
+# Your ai-job-search install and everything personal in it. Never commit.
+ai-job-search/

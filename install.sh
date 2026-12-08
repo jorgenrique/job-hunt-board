@@ -1,9 +1,17 @@
 #!/usr/bin/env bash
-# Copies the job-hunt-board add-ons into an ai-job-search folder.
-# Usage: ./install.sh /path/to/ai-job-search
+# Sets up job-hunt-board: clones ai-job-search into ./ai-job-search (if it isn't
+# there yet) and installs the board and its skills into it.
+# Usage: ./install.sh                     (recommended: everything inside this folder)
+#        ./install.sh /path/to/ai-job-search   (use an ai-job-search you already have)
 set -euo pipefail
-TARGET="${1:?Usage: ./install.sh /path/to/ai-job-search}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
+TARGET="${1:-$HERE/ai-job-search}"
+UPSTREAM="https://github.com/MadsLorentzen/ai-job-search.git"
+
+if [ ! -e "$TARGET" ] && [ -z "${1:-}" ]; then
+  echo "Cloning ai-job-search into $TARGET ..."
+  git clone "$UPSTREAM" "$TARGET"
+fi
 [ -f "$TARGET/CLAUDE.md" ] && [ -d "$TARGET/.claude/skills/job-scraper" ] || {
   echo "That doesn't look like an ai-job-search folder (no CLAUDE.md or .claude/skills/job-scraper)." >&2; exit 1; }
 
@@ -41,5 +49,8 @@ echo "  .claude/commands/board-setup.md      the /board-setup command"
 echo "  .claude/skills/board-sync/           pushes scan results to the board"
 echo "  .claude/skills/job-scraper/search-queries.md   (old copy saved as .before-job-hunt-board)"
 echo ""
-echo "Next: open Claude Code in $TARGET and run /board-setup."
-echo "You can delete this job-hunt-board folder now; everything you need is in ai-job-search."
+echo "Next:"
+echo "  cd \"$TARGET\""
+echo "  claude"
+echo "  /setup          (ai-job-search's profile setup, skip if done)"
+echo "  /board-setup    (your location, scan filters and the board)"

@@ -10,7 +10,7 @@ Set up the job-hunt-board add-on for this user. Run it after ai-job-search's `/s
 
 1. Read `CLAUDE.md`, `.claude/skills/job-application-assistant/01-candidate-profile.md` and `04-job-evaluation.md`. Note what they already say about location, languages, salary, target roles, domains and deal-breakers.
 2. Read `.claude/skills/job-scraper/search-queries.md` and list every `{PLACEHOLDER}` still in it.
-3. The board file is `board/index.html` in this ai-job-search folder (install.sh put it there). If it's missing, tell the user to run job-hunt-board's `install.sh` again. Never edit a copy inside a cloned job-hunt-board repo: that folder is a public git clone.
+3. The board file is `./board/index.html` in this ai-job-search folder (usually `job-hunt-board/ai-job-search/board/index.html`; install.sh put it there). If it's missing, tell the user to run `install.sh` in job-hunt-board again. Never edit `job-hunt-board/board/index.html` in the parent folder: that's the public template, tracked by git.
 
 ## Ask the user
 
