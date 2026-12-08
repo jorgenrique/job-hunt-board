@@ -34,7 +34,7 @@ cd job-hunt-board
 ./install.sh /path/to/ai-job-search
 ```
 
-`install.sh` copies `board-sync` into `.claude/skills/`, and replaces `.claude/skills/job-scraper/search-queries.md`. Your old copy is kept as `search-queries.md.before-job-hunt-board`.
+`install.sh` copies `/board-setup` into `.claude/commands/`, `board-sync` into `.claude/skills/`, and replaces `.claude/skills/job-scraper/search-queries.md`. Your old copy is kept as `search-queries.md.before-job-hunt-board`.
 
 ## 3. Run `/board-setup`
 
