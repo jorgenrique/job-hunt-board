@@ -8,6 +8,7 @@ It's an add-on to **[ai-job-search](https://github.com/MadsLorentzen/ai-job-sear
 |---|---|
 | `board/index.html` | The board itself, a single-file Claude artifact |
 | `skills/job-scraper/search-queries.md` | Search queries and scan filters tuned for design roles (LinkedIn, Wellfound, applicant-tracking sites, your local board). Location is set by placeholders, not hard-coded. |
+| `skills/board-setup/` | The `/board-setup` command: Claude asks your location and scan filters, fills in the queries and the board, and publishes it |
 | `skills/board-sync/` | Tells Claude how to push scan results into the board without touching your drafts |
 
 > **Requires Claude.** The board uses Claude's artifact runtime for its AI features and its saved data. It won't work as a plain web page or on GitHub Pages.
@@ -35,15 +36,26 @@ cd job-hunt-board
 
 `install.sh` copies `board-sync` into `.claude/skills/`, and replaces `.claude/skills/job-scraper/search-queries.md`. Your old copy is kept as `search-queries.md.before-job-hunt-board`.
 
-Then open `.claude/skills/job-scraper/search-queries.md` and fill in the **Your settings** table: `{HOME_CITY}`, `{REGION}`, `{REGION_COUNTRIES}`, `{SALARY_FLOOR}`, `{EXCLUDED_COMPANIES}` and the rest. Rewrite the Priority categories for your level and domains.
+## 3. Run `/board-setup`
 
-## 3. Publish the board in Claude
+Open Claude Code in your ai-job-search folder and run:
 
-1. Open `board/index.html` and edit the **CONFIG** block and **PROFILE** at the top of the script. The shipped values belong to a made-up person ("Alex Example"). PROFILE is the only set of facts the AI may use in your CVs and letters, so keep it accurate.
-2. In Claude, ask: *"Publish this file as an artifact"* and attach `index.html`. The artifact needs the `sample`, `db` and `downloads` capabilities, so allow them when Claude asks.
-3. Copy the artifact's slug (the UUID in its URL) into your ai-job-search `CLAUDE.md`:
-   `Job hunt board artifact: <slug>`
-4. Open the board. Click **load 5 sample jobs** to try it, or go straight to a scan.
+```
+/board-setup
+```
+
+Claude reads the profile `/setup` made, then asks you what's missing, one group at a time:
+
+- **Location:** home city, where you take remote roles from, countries you can work in, time zones, relocation
+- **The work:** disciplines, title words to keep and drop, stretch roles, your best domains
+- **Limits:** pay floor, how old a posting can be, companies to exclude, deal-breakers
+- **Sources:** your local job board, working languages, any boards to add
+
+It writes your answers into `search-queries.md` and the board's CONFIG and PROFILE (you approve the profile first), publishes the board as a Claude artifact, and saves the board's link in `CLAUDE.md`. Run it again any time to change a filter.
+
+### Publishing by hand instead
+
+If you'd rather not use `/board-setup`: edit CONFIG and PROFILE at the top of `board/index.html` (the shipped values belong to a made-up "Alex Example"), replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `sample`, `db` and `downloads` capabilities, and add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
 
 ## 4. Fill it
 

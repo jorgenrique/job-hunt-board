@@ -4,19 +4,23 @@
 
 ## Your settings
 
-Fill these in once. Every query, filter and the board's CONFIG block use the same values.
+**Run `/board-setup` in Claude Code to fill these in.** Claude asks you each question, reads what `/setup` already put in CLAUDE.md, and replaces every `{PLACEHOLDER}` in this file and in the board's CONFIG. Don't edit by hand unless you want to.
 
-| Placeholder | What it means | Example |
-|---|---|---|
-| `{HOME_CITY}` | Where you live or want to work on-site | Lisbon |
-| `{HOME_COUNTRY}` | Your country | Portugal |
-| `{REGION}` | The wider area you accept remote roles from | Europe |
-| `{REGION_COUNTRIES}` | Countries you can legally work in | EU/EEA, UK, Switzerland |
-| `{TIMEZONE_RANGE}` | Time zones you can overlap with | CET ±2h |
-| `{LOCAL_BOARD}` | Your country's biggest general job board | infojobs.net, stepstone.de, welcometothejungle.com |
-| `{SALARY_FLOOR}` | Minimum pay you'd accept where you live | EUR 70K |
-| `{EXCLUDED_COMPANIES}` | Companies you never want to see | (empty) |
-| `{MAX_AGE_WEEKS}` | Oldest posting to keep | 6 |
+| Placeholder | What it means |
+|---|---|
+| `{HOME_CITY}` | Where you live or want to work on-site |
+| `{HOME_COUNTRY}` | Your country |
+| `{REGION}` | The wider area you accept remote roles from |
+| `{REGION_COUNTRIES}` | Countries you can legally work in |
+| `{TIMEZONE_RANGE}` | Time zones you can overlap with |
+| `{LOCAL_BOARD}` | Your country's biggest general job board |
+| `{SALARY_FLOOR}` | Minimum pay you'd accept where you live |
+| `{DISCIPLINES}` | The kinds of work you want |
+| `{TITLES_KEPT}` | Title words that keep a role in |
+| `{TITLES_DROPPED}` | Title words that drop a role |
+| `{EXCLUDED_COMPANIES}` | Companies you never want to see |
+| `{MAX_AGE_WEEKS}` | Oldest posting to keep |
+| `{STRETCH_RULE}` | Roles to keep but flag as a stretch |
 
 ## Installed portal CLIs (primary for `/scrape`)
 
@@ -41,14 +45,14 @@ Secondary (company career pages via Google):
 
 ## Scan filters
 
-Used by every scan, CLI or browser, before scoring against the profile:
-- **Disciplines:** product/UX design, design leadership, and design engineering.
-- **Titles kept:** any title with principal, staff, lead, head, director, founding, senior or manager, plus plain "Product Designer" and "Design Engineer" titles (no seniority word needed).
-- **Titles dropped:** junior, intern, graphic, brand, motion, visual, content, research, copy, marketing, art/creative director, hardware/mechanical/industrial/electronics engineer, game/level/UI artist, recruiter.
-- **Locations:** remote in {REGION}, or on-site/hybrid in any of `{REGION_COUNTRIES}`. {HOME_CITY} and {HOME_COUNTRY} first. A US-posted ad that doesn't name {REGION} or your country counts as US-only.
+Set by you during `/board-setup`. Used by every scan, CLI or browser, before scoring against the profile:
+- **Disciplines:** {DISCIPLINES}
+- **Titles kept:** {TITLES_KEPT}
+- **Titles dropped:** {TITLES_DROPPED}
+- **Locations:** remote in {REGION}, or on-site/hybrid in {REGION_COUNTRIES}. {HOME_CITY} and {HOME_COUNTRY} first. A US-posted ad that doesn't name {REGION} or your country counts as US-only.
 - **Date:** posted in the last {MAX_AGE_WEEKS} weeks.
-- **Companies excluded:** {EXCLUDED_COMPANIES}. Drop every role from these.
-- **Design Engineer roles:** keep them, but flag any that need skills your profile lists as weak (see the Weak match areas in 04-job-evaluation.md).
+- **Companies excluded:** {EXCLUDED_COMPANIES}
+- **Stretch roles:** {STRETCH_RULE}
 - **Still open:** before a role goes on the board, open the company's own ad and confirm it hasn't closed. Aggregators keep closed roles for weeks.
 
 ## Query Categories
@@ -59,7 +63,7 @@ Queries are grouped by priority. Write **each category in every language from yo
 
 ### Priority 1: Senior design leadership, hands-on
 
-*The priorities below are an example for a senior designer. Reorder or rewrite them for your level.*
+*The priorities below are an example for a senior designer. `/board-setup` rewrites them from your answers.*
 
 Principal, staff, lead and head-of-design roles where the work is still hands-on. Titles: Principal Product Designer, Staff Product Designer, Lead Product Designer, Design Lead, Head of Design, Head of Product Design, Founding Designer, Design Manager (player-coach).
 
