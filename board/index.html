@@ -30,10 +30,10 @@ main{display:grid;grid-template-columns:clamp(300px,30vw,460px) minmax(0,1fr);ga
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:861px){body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}header{flex:none}main{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}#list,#detail{min-height:0;overflow-y:auto;overscroll-behavior:contain}#list>*{flex:none}}
 #list{background:var(--cloud);padding:16px var(--pad);display:flex;flex-direction:column;gap:8px}
-#jobs{display:flex;flex-direction:column;gap:8px}
-.filters{display:flex;flex-wrap:nowrap;gap:8px;padding:4px 2px 8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding:0 8px}
+#jobs{display:flex;flex-direction:column;gap:8px;flex:1 0 auto!important}#jobs>.empty{margin:auto;text-align:center;max-width:28ch}
+.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0;margin:0 0 4px;border-bottom:1px solid var(--line)}
 .filters::-webkit-scrollbar{display:none}
-.filters .chip{flex:0 0 auto;white-space:nowrap}
+.filters .tab{white-space:nowrap;font-size:clamp(13px,1.1vw,14px);padding:10px 0;min-height:44px;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .chip{border:1px solid var(--hair);background:var(--panel);color:var(--ink);border-radius:9999px;padding:8px 16px;font:500 14px/1.5 var(--body);min-height:40px;cursor:pointer}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--onprimary)}
@@ -43,15 +43,13 @@ main{display:grid;grid-template-columns:clamp(300px,30vw,460px) minmax(0,1fr);ga
 .job .co{font-size:14px;font-weight:500;color:var(--mute)}
 .mini{display:flex;gap:4px;margin-top:12px}.mini i{flex:1;height:4px;border-radius:0;background:var(--line)}.mini i.on{background:var(--ink)}.mini.warn i.on{background:var(--mute)}
 .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:500;color:var(--mute);margin-top:8px}.row span:first-child{color:var(--ink)}.row span:last-child{text-align:right}
-.add{margin:0 0 4px}.add summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px;border:1px solid var(--hair);border-radius:9999px;min-height:40px;font:500 14px/1.5 var(--body);color:var(--mute);background:transparent}.add summary::-webkit-details-marker{display:none}
-.setupnote{border:1px solid var(--hair);border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--mute)}
-.setupnote b{color:var(--ink)}
-.setupnote p{margin:0}
-.setupnote ol{margin:4px 0 6px;padding-left:1.4em}
+.dock{position:sticky;bottom:0;z-index:2;margin:auto calc(-1 * var(--pad)) -16px;padding:16px var(--pad) 0;background:var(--cloud);border-top:1px solid var(--line)}.dockrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start}.dock:has(.add[open]) .dockrow{grid-template-columns:minmax(0,1fr)}.dockrow #runSearch{width:100%;min-height:40px;padding:8px 16px;font-size:14px}.dock:has(.add[open]) #runSearch{display:none}.add[open] summary{display:none}.add[open] .addf{margin-top:0}.add summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px;border:1px solid var(--hair);border-radius:9999px;min-height:40px;font:500 14px/1.5 var(--body);color:var(--mute);background:transparent}.add summary::-webkit-details-marker{display:none}.add summary:hover{color:var(--ink);border-color:var(--ink);background:var(--panel)}.add[open] summary{color:var(--ink);background:var(--panel)}
 .addf{display:flex;flex-direction:column;gap:8px;margin-top:8px;background:var(--panel);padding:16px}
 .addf input{width:100%;font:inherit;font-size:16px;border:1px solid transparent;border-radius:24px;padding:8px 16px;background:var(--cloud);color:var(--ink);min-height:44px}
 .addf input:focus-visible{outline:none;background:var(--panel);border-color:var(--ink)}.addf textarea{min-height:110px;font-size:15px}
 .addf label{font-size:12px;font-weight:500;color:var(--mute)}
+.srch input{width:100%;font:inherit;font-size:16px;border:1px solid var(--hair);border-radius:9999px;padding:8px 16px;background:var(--panel);color:var(--ink);min-height:44px}.srch input:focus-visible{outline:none;border-color:var(--ink)}body.searching .filters{display:none}
+.addacts{display:flex;gap:8px}.addacts .btn{flex:1}
 .addmsg{font-size:14px;font-weight:500;min-height:0}.addmsg:empty{display:none}.addmsg.warn{color:var(--sale)}.addmsg.ok{color:var(--success)}
 .addmsg button{font:inherit;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.tags:empty{display:none}
@@ -74,7 +72,7 @@ main{display:grid;grid-template-columns:clamp(300px,30vw,460px) minmax(0,1fr);ga
 .pane{padding:24px 0}
 .pane h3{font-weight:500;font-size:24px;line-height:1.2;margin:32px 0 8px}.pane h3:first-child{margin-top:4px}
 .cta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.btn{font:500 16px/1.5 var(--body);border-radius:9999px;padding:12px 28px;min-height:48px;cursor:pointer;border:0;background:var(--cloud);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.btn{font:500 16px/1.5 var(--body);border-radius:9999px;padding:12px 28px;min-height:48px;cursor:pointer;border:0;background:var(--cloud);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .btn:hover{background:var(--line)}
 .btn.go{background:var(--primary);color:var(--onprimary)}.btn.go:hover{opacity:.85;background:var(--primary)}.btn:disabled{opacity:.4;cursor:wait}
 .btn:focus-visible,.job:focus-visible,.tab:focus-visible,.chip:focus-visible,select:focus-visible,.doc h4 button:focus-visible,.add summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
@@ -84,20 +82,28 @@ textarea:focus-visible{outline:none;border-color:var(--ink);background:var(--pan
 .doc h4 span{display:flex;gap:6px;flex-wrap:wrap}
 .doc h4 button{font:500 14px/1.5 var(--body);border:0;background:var(--cloud);color:var(--ink);border-radius:9999px;padding:6px 16px;min-height:36px;cursor:pointer}
 .doc h4 .pdfb{background:var(--primary);color:var(--onprimary)}
+.doc h4 button:disabled{opacity:.4;cursor:not-allowed}
+mark.chk{background:#ffe14d;color:#111 !important;padding:0 3px;border-radius:2px}
+.lock{margin:0 0 12px;padding:8px 12px;background:#fff7c2;color:#111;border-left:3px solid #ffd000;font-size:13px;white-space:normal}
+.doc textarea.ed{width:100%;min-height:480px;font:14px/1.5 var(--body);white-space:pre-wrap;box-sizing:border-box}
 ul.pts{margin:6px 0 0;padding-left:20px}
 textarea{width:100%;min-height:160px;font:inherit;font-size:16px;border:1px solid transparent;border-radius:18px;padding:14px 16px;background:var(--cloud);color:var(--ink)}
 select{font:inherit;font-size:16px;border:0;border-radius:9999px;padding:8px 16px;background:var(--cloud);color:var(--ink);min-height:44px}
 .note{font-size:14px;color:var(--mute)}.status{font-size:14px;font-weight:500;color:var(--ink);min-height:1.5em}
 a{color:var(--ink);text-underline-offset:3px;font-weight:500}
+.setupnote{border:1px solid var(--hair);border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--mute)}
+.setupnote b{color:var(--ink)}
+.setupnote p{margin:0}
+.setupnote ol{margin:4px 0 6px;padding-left:1.4em}
 </style></head><body>
 <header><div><h1>Job hunt board</h1><p id="sub">Your ranked shortlist. Open a job to read it, draft the application, or prep the interview.</p></div>
 <div class="hright"><div class="stats"><div><b id="sApp">0</b>applied</div><div><b id="sTop">0</b>score 75+</div><div><b id="sN">0</b>jobs</div><button class="statbtn" id="srcBtn" type="button" aria-haspopup="dialog" title="See the boards I scan"><b id="sSrc">–</b><span>sources</span></button></div></div></header>
 <dialog id="srcDlg" aria-labelledby="srcTitle"><div class="dlghead"><h2 id="srcTitle">Where I look</h2><button class="btn" id="srcClose" type="button">Close</button></div><div id="srcBody"><p class="note">Loading…</p></div></dialog>
-<main><nav id="list" aria-label="Shortlist"><div class="setupnote" id="setupNote" hidden><p><b>Set up your board first.</b> In your <code>job-hunt-board</code> folder, run</p><ol><li><code>./start.sh</code></li><li>then type <code>/board-setup</code>.</li></ol><p>Claude asks your location and scan filters, adds your profile, and connects this board to your scans. Until then, the jobs below are samples.</p></div><details class="add" id="addBox"><summary>+ Add a job by link</summary>
+<main><nav id="list" aria-label="Shortlist">
+<div class="srch"><input id="q" type="search" placeholder="Search jobs, companies, places" aria-label="Search jobs" autocomplete="off"></div><div class="filters" id="filters" role="tablist" aria-label="Filter jobs"></div><div id="jobs"><p class="empty">Loading your shortlist…</p></div><div class="dock"><div class="setupnote" id="setupNote" hidden><p><b>Set up your board first.</b> In your <code>job-hunt-board</code> folder, run</p><ol><li><code>./start.sh</code></li><li>then type <code>/board-setup</code>.</li></ol><p>Claude asks your location and scan filters, adds your profile, and connects this board to your scans. Until then, the jobs above are samples.</p></div><div class="dockrow"><details class="add" id="addBox"><summary>+ Add a job by link</summary>
 <form class="addf" id="addForm" novalidate><label for="addUrl">Job link</label><input id="addUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://…" required>
 <label for="addText">Ad text (optional, lets Claude rank it now)</label><textarea id="addText" placeholder="Paste the job ad text"></textarea>
-<button class="btn go" type="submit" id="addBtn">Add job</button><p class="addmsg" id="addMsg" role="status"></p></form></details>
-<div class="filters" id="filters"></div><div id="jobs"><p class="empty">Loading your shortlist…</p></div></nav>
+<div class="addacts"><button class="btn" type="button" id="addClose">Close</button><button class="btn go" type="submit" id="addBtn">Add job</button></div><p class="addmsg" id="addMsg" role="status"></p></form></details><button class="btn go" type="button" id="runSearch">Run a job search</button></div></div></nav>
 <section id="detail" aria-live="polite"><p class="empty">Pick a job on the left.</p></section></main>
 <script>
 {
@@ -145,15 +151,18 @@ const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'shor
 function statusOf(w){w=w||{};if(w.skippedOn)return 'Not interested';if(w.rejectedOn)return 'Rejected';if(w.offerOn)return 'Offer';if(w.interviewOn)return 'Interviewing';if(w.appliedOn||w.status==='Applied')return 'Applied';if(w.cv)return 'Application drafted';return 'New'}
 const LIVE=['Applied','Interviewing','Offer'];
 const STEPS=[['draftedOn','Drafted'],['appliedOn','Applied'],['interviewOn','Interview'],['offerOn','Offer']];
-const FILTERS=[['pending','Pending'],['active','Drafted, not sent'],['applied','Applied'],['closed','Closed'],['all','All']];
+const FILTERS=[['pending','Pending'],['active','Drafted'],['applied','Applied'],['closed','Closed'],['all','All']];
 function inFilter(j){const w=work[j.id]||{};const S0=statusOf(w),closed=S0==='Not interested'||S0==='Rejected';if(filter==='closed')return closed;if(closed)return false;if(filter==='pending')return statusOf(w)==='New';if(filter==='top')return j.score>=75;if(filter==='local')return String(j.location||'').toLowerCase().includes(CONFIG.location.split(',')[0].trim().toLowerCase());if(filter==='applied')return LIVE.includes(statusOf(w));if(filter==='active')return statusOf(w)==='Application drafted';return true}
-function renderFilters(){$('#filters').innerHTML=FILTERS.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${l}</button>`).join('')}
+function renderFilters(){$('#filters').innerHTML=FILTERS.map(([k,l])=>`<button class="tab" role="tab" data-f="${k}" aria-selected="${filter===k}">${l}</button>`).join('')}
+let query='';
+const hay=j=>[j.title,j.company,j.location,j.setup,j.source,j.summary,statusOf(work[j.id])].join(' ').toLowerCase();
 function renderList(){
-  const list=jobs.filter(inFilter);
+  const qs=query.trim().toLowerCase().split(/\s+/).filter(Boolean);document.body.classList.toggle('searching',qs.length>0);
+  const list=qs.length?jobs.filter(j=>{const h=hay(j);return qs.every(w=>h.includes(w))}):jobs.filter(inFilter);
   $('#sN').textContent=jobs.length;$('#sTop').textContent=jobs.filter(j=>j.score>=75).length;
   $('#sApp').textContent=jobs.filter(j=>LIVE.includes(statusOf(work[j.id]))).length;
-  if(!jobs.length){$('#jobs').innerHTML='<p class="empty">No jobs yet. In Claude Code, run <code>/scrape</code>, then ask Claude to sync the results to the board.</p>';return}
-  if(!list.length){$('#jobs').innerHTML='<p class="empty">Nothing matches this filter.</p>';return}
+  if(!jobs.length){$('#jobs').innerHTML='<p class="empty">No jobs yet. Press Run a job search, or in Claude Code run <code>/scrape</code> and ask Claude to sync the results to the board.</p>';return}
+  if(!list.length){$('#jobs').innerHTML=`<p class="empty">${qs.length?'No jobs match your search.':'Nothing matches this filter.'}</p>`;return}
   $('#jobs').innerHTML=list.map(j=>{const w=work[j.id]||{};const S=statusOf(w),dt=w[{Applied:'appliedOn',Interviewing:'interviewOn',Offer:'offerOn',Rejected:'rejectedOn'}[S]]||'';const st=S!=='New'?`<span class="tag${LIVE.includes(S)?' ok':''}${S==='Rejected'||S==='Not interested'?' warn':''}">${esc(S)}${dt?' '+esc(dt):''}</span>`:'';
     const flag=j.flag?`<span class="tag warn">${esc(j.flag)}</span>`:'';
     const STG=['Drafted','Applied','Interviewing','Offer'];const reached=w.offerOn?3:w.interviewOn?2:(w.appliedOn||w.status==='Applied')?1:(w.cv||w.draftedOn)?0:-1;const closed=S==='Rejected'||S==='Not interested';
@@ -163,7 +172,16 @@ function renderList(){
     <div class="row"><span>${j.score==null?'Not ranked':esc(j.score)+'/100'}</span><span>${esc(j.location)}</span></div>
     <div class="tags">${st}${flag}</div></button>`}).join('');
 }
-function docBlock(title,key,text){const pdf=(key==='cv'||key==='cover')&&dl?`<button class="pdfb" data-pdf="${key}">Download PDF</button>`:'';return `<div class="doc"><h4>${esc(title)}<span>${pdf}<button data-copy="${key}">Copy</button></span></h4><div data-k="${key}">${esc(noNick(text))}</div></div>`}
+const CHK=/\[check[^\]]*\]/gi;
+const nChecks=t=>(String(t||'').match(CHK)||[]).length;
+const hl=t=>esc(t).replace(CHK,m=>`<mark class="chk">${m}</mark>`);
+let editing=null,editText='';
+function docBlock(title,key,text){const exp=['cv','cover','cv0','cover0'].includes(key);const n=exp?nChecks(text):0;const lock=n?' disabled title="Resolve the highlighted checks first"':'';
+  const pdf=(key==='cv'||key==='cover')&&dl?`<button class="pdfb" data-pdf="${key}"${lock}>Download PDF</button>`:'';
+  const ed=(key==='cv'||key==='cover');
+  if(ed&&editing===key)return `<div class="doc"><h4>${esc(title)}<span><button data-save="${key}">Save</button><button data-cancel="1">Cancel</button></span></h4><textarea class="ed" id="edTxt">${esc(editText)}</textarea></div>`;
+  const note=n?`<p class="lock">${n} open check${n>1?'s':''} highlighted in yellow. Resolve ${n>1?'them':'it'} (edit the text, or comment and Claude will update it) to unlock ${pdf?'Download PDF and ':''}Copy.</p>`:'';
+  return `<div class="doc"><h4>${esc(title)}<span>${ed?`<button data-edit="${key}">Edit</button>`:''}${pdf}<button data-copy="${key}"${lock}>Copy</button></span></h4>${note}<div data-k="${key}">${hl(noNick(text))}</div></div>`}
 function renderDetail(){
   const j=jobs.find(x=>x.id===cur);if(!j){$('#detail').innerHTML='<p class="empty">Pick a job on the left.</p>';return}
   const w=work[j.id]||{};
@@ -177,7 +195,7 @@ function renderDetail(){
     <div class="cta"><button class="btn go" id="runApply" ${busy||!sample?'disabled':''}>${w.cv?'Redo the application':'Draft CV and cover letter'}</button></div><div class="status" id="st"></div>
     ${w.review?docBlock('Reviewer critique','review',w.review):''}${w.cv?docBlock(w.final?'CV (revised after review)':'CV (draft)','cv',w.finalCv||w.cv):''}${w.cover?docBlock(w.final?'Cover letter (revised after review)':'Cover letter (draft)','cover',w.finalCover||w.cover):''}
     ${w.cv&&w.final?`<details><summary class="note">First drafts, before review</summary>${docBlock('CV first draft','cv0',w.cv)}${docBlock('Cover letter first draft','cover0',w.cover)}</details>`:''}
-    <p class="note">Download PDF gives a clean one-column A4 document; Copy gives plain text for your own template. Check every [check] marker before sending.</p>`}
+    <p class="note">Download PDF gives a clean one-column A4 document; Copy gives plain text for your own template. Open checks are highlighted in yellow; export stays locked until they are resolved.</p>`}
   if(tab==='interview'){pane=`<p>Builds interview prep for this role: their likely questions, your best stories with the why and trade-offs spelled out, questions to ask them, and risks to defuse.</p>
     <div class="cta"><button class="btn go" id="runInt" ${busy||!sample?'disabled':''}>${w.prep?'Redo the interview prep':'Create interview prep'}</button></div><div class="status" id="st"></div>
     ${w.prep?docBlock('Interview prep','prep',w.prep):''}`}
@@ -212,13 +230,13 @@ async function makePdf(text,kind){const {jsPDF}=await loadPdf();const d=new jsPD
     const w=d.splitTextToSize(t,W);need(w.length*4.6);d.text(w,L,y);y+=w.length*4.6+.6}
   return d.output('blob')}
 async function downloadPdf(key,btn){const j=jobs.find(x=>x.id===cur),w=work[cur]||{};if(!j||!dl)return;
-  const text=key==='cv'?(w.finalCv||w.cv):(w.finalCover||w.cover);const old=btn.textContent;btn.textContent='Preparing…';btn.disabled=true;
+  const text=key==='cv'?(w.finalCv||w.cv):(w.finalCover||w.cover);if(nChecks(text))return;const old=btn.textContent;btn.textContent='Preparing…';btn.disabled=true;
   try{const blob=await makePdf(noNick(text),key);const brand=String(j.company||'Company').replace(/[^A-Za-z0-9]/g,'');const name=`${CONFIG.fileName}-${key==='cv'?'CV':'CoverLetter'}-${brand}.pdf`;
     await dl.save({filename:name,data:blob});btn.textContent='Downloaded'}
   catch(e){btn.textContent=e.code==='declined'?'Download PDF':e.code==='host_unavailable'?'Open in a browser to save':'Could not save';if(e.code==='declined')btn.textContent=old}
   btn.disabled=false}
 function render(){renderList();renderDetail()}
-function open(id){cur=id;try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}render();$('#detail').scrollTop=0;if(innerWidth<860)$('#detail').scrollIntoView({behavior:'smooth'})}
+function open(id){cur=id;editing=null;try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}render();$('#detail').scrollTop=0;if(innerWidth<860)$('#detail').scrollIntoView({behavior:'smooth'})}
 async function saveWork(id,patch){const m={...(work[id]||{}),...patch};if(m.status==='Applied'&&!m.appliedOn&&patch.appliedOn==='')m.status='';work[id]={...m,stage:statusOf(m),updated:new Date().toISOString()};if(!db)return;try{await db.doc('work/'+id).set(work[id])}catch(e){setStatus('Could not save: '+(e.message||e.code))}}
 function setStatus(t){const s=$('#st');if(s)s.textContent=t}
 function jobText(j){const w=work[j.id]||{};return `Role: ${j.title} at ${j.company} (${j.location}). Salary: ${j.salary||'not stated'}.\nJob description:\n${w.fullAd||j.description}`}
@@ -285,7 +303,7 @@ async function runInt(){const j=jobs.find(x=>x.id===cur);if(!j||busy)return;busy
   busy=false;renderDetail()}
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
   if(t.dataset.id)open(t.dataset.id);
-  else if(t.dataset.f){filter=t.dataset.f;const sx=$('#filters').scrollLeft;renderFilters();$('#filters').scrollLeft=sx;const b=$('#filters [aria-pressed=true]');if(b)b.scrollIntoView({block:'nearest',inline:'nearest'});renderList()}
+  else if(t.dataset.f){filter=t.dataset.f;const sx=$('#filters').scrollLeft;renderFilters();$('#filters').scrollLeft=sx;const b=$('#filters [aria-selected=true]');if(b)b.scrollIntoView({block:'nearest',inline:'nearest'});renderList()}
   else if(t.dataset.t){tab=t.dataset.t;renderDetail()}
   else if(t.dataset.act){const a=t.dataset.act,w=work[cur]||{};let p={};
     if(a==='applied')p={appliedOn:today()};else if(a==='interview')p={interviewOn:today()};else if(a==='offer')p={offerOn:today()};
@@ -296,7 +314,10 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
   else if(t.dataset.goto){open(t.dataset.goto)}else if(t.id==='runInt')runInt();
   else if(t.id==='saveAd'){await saveWork(cur,{fullAd:$('#fullAd').value});t.textContent='Saved'}
   else if(t.dataset.pdf){downloadPdf(t.dataset.pdf,t)}
-  else if(t.dataset.copy){const el=document.querySelector(`[data-k="${t.dataset.copy}"]`);try{await navigator.clipboard.writeText(el.textContent);t.textContent='Copied'}catch(_){t.textContent='Select and copy'}}
+  else if(t.dataset.edit){const w=work[cur]||{};const k=t.dataset.edit;editText=noNick(k==='cv'?(w.finalCv||w.cv):(w.finalCover||w.cover));editing=k;renderDetail()}
+  else if(t.dataset.cancel){editing=null;renderDetail()}
+  else if(t.dataset.save){const w=work[cur]||{};const k=t.dataset.save;const v=$('#edTxt').value;const f=k==='cv'?(w.final?'finalCv':'cv'):(w.final?'finalCover':'cover');editing=null;await saveWork(cur,{[f]:v});renderDetail()}
+  else if(t.dataset.copy){const el=document.querySelector(`[data-k="${t.dataset.copy}"]`);if(['cv','cover','cv0','cover0'].includes(t.dataset.copy)&&nChecks(el.textContent))return;try{await navigator.clipboard.writeText(el.textContent);t.textContent='Copied'}catch(_){t.textContent='Select and copy'}}
 });
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur&&jobs.some(j=>j.id===h)){cur=h;render()}});
 let sources=DEFAULT_SOURCES;
@@ -304,7 +325,8 @@ function renderSources(){const b=$('#srcBody');if(!b)return;if(!sources){b.inner
   b.innerHTML=`<p class="note">${esc(sources.intro||'')}</p>`+(sources.groups||[]).map(g=>`<h3>${esc(g.name)}</h3>${g.note?`<p class="note">${esc(g.note)}</p>`:''}<ul class="grp">${(g.items||[]).map(i=>`<li><a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener">${esc(i.name)}</a>${i.yield?`<b class="yield${i.yield==='High yield'?' hi':''}">${esc(i.yield)}</b>`:''}${i.note?`<span style="flex-basis:100%">${esc(i.note)}</span>`:''}</li>`).join('')}</ul>`).join('')
   +(sources.filters&&sources.filters.length?`<h3>Scan filters</h3><ul class="pts">${sources.filters.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:'')
   +`<p class="note" style="margin-top:20px">${esc(sources.updated?'List updated '+sources.updated+'. ':'')}Ask Claude to add or drop a board; keep it in sync with search-queries.md.</p>`}
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='srcBtn'){renderSources();$('#srcDlg').showModal()}else if(t.id==='srcClose')$('#srcDlg').close()});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.id==='runSearch'){const txt='Run a job search for my Job hunt board: scan every source in the Sources list with my scan filters, skip jobs already on the board and excluded companies, confirm each ad is still open on the company\'s own page, then rank the new matches and add them to the board.';navigator.clipboard.writeText(txt).then(()=>{t.textContent='Copied, paste in Claude'},()=>{t.textContent='Ask Claude'}).finally(()=>setTimeout(()=>{t.textContent='Run a job search'},3000))}else if(t.id==='addClose'){$('#addBox').open=false;$('#addMsg').textContent='';}if(t.id==='srcBtn'){renderSources();$('#srcDlg').showModal()}else if(t.id==='srcClose')$('#srcDlg').close()});
+document.addEventListener('input',e=>{if(e.target.id==='edTxt')editText=e.target.value;else if(e.target.id==='q'){query=e.target.value;renderList()}});
 $('#srcDlg').addEventListener('click',e=>{if(e.target.id==='srcDlg')e.target.close()});
 document.addEventListener('submit',e=>{if(e.target.id==='addForm'){e.preventDefault();addJob()}});
 renderFilters();if(!CONFIG.setupDone)$('#setupNote').hidden=false;
