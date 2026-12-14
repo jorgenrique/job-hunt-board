@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Job hunt board</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Anton&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
-/* STYLE: applied from the Nike design.md (getdesign.md analysis), with its documented open substitutes: Anton for the uppercase display tier, Inter for everything else.
-   Pure black and white, one soft cloud grey, billboard type above and a quiet catalog below, black pill CTAs, grey secondary pills, flat square cards, no shadows.
+/* STYLE: Mission (from jorgenrique.com).
+   Pure black ground, off-white #f0f0fa text at 1 / .68 / .5 / .42, hairlines at .16, panels #0b0b0e (hover #111115).
+   Barlow Semi Condensed 600 uppercase for display, Barlow for body and tracked uppercase labels. Square corners, no colour, no gradients, no shadows.
+   One exception kept on purpose: [check] markers stay yellow so open checks are impossible to miss.
    LAYOUT: list left, folder right; stacks below 860px with the folder below the list. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#111111);--panel:light-dark(#ffffff,#1b1b1c);--cloud:light-dark(#f5f5f5,#202022);
---ink:light-dark(#111111,#f5f5f5);--mute:light-dark(#707072,#9e9ea0);--line:light-dark(#e5e5e5,#2c2c2e);--hair:light-dark(#cacacb,#3a3a3c);
---primary:light-dark(#111111,#ffffff);--onprimary:light-dark(#ffffff,#111111);
---success:light-dark(#007d48,#1eaa52);--sale:light-dark(#d30005,#ff5a5f);--link:light-dark(#1151ff,#7c9bff);--focus:#1151ff;
---display:Anton,"Bebas Neue",Impact,"Helvetica Neue",Arial,sans-serif;--body:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+:root{color-scheme:dark;
+--bg:#000000;--panel:#0b0b0e;--cloud:#0b0b0e;--hover:#111115;
+--ink:#f0f0fa;--body-ink:rgba(240,240,250,.68);--mute:rgba(240,240,250,.5);--ghost:rgba(240,240,250,.42);--line:rgba(240,240,250,.16);--hair:rgba(240,240,250,.16);
+--primary:#f0f0fa;--onprimary:#000000;
+--success:#f0f0fa;--sale:#f0f0fa;--link:#f0f0fa;--focus:#f0f0fa;
+--display:"Barlow Semi Condensed","Barlow",system-ui,sans-serif;--body:"Barlow",system-ui,sans-serif;
 --pad:16px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -31,9 +33,9 @@ main{display:grid;grid-template-columns:clamp(300px,30vw,460px) minmax(0,1fr);ga
 @media(min-width:861px){body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}header{flex:none}main{flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}#list,#detail{min-height:0;overflow-y:auto;overscroll-behavior:contain}#list>*{flex:none}}
 #list{background:var(--cloud);padding:16px var(--pad);display:flex;flex-direction:column;gap:8px}
 #jobs{display:flex;flex-direction:column;gap:8px;flex:1 0 auto!important}#jobs>.empty{margin:auto;text-align:center;max-width:28ch}
-.filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:0;margin:0 0 4px;border-bottom:1px solid var(--line)}
-.filters::-webkit-scrollbar{display:none}
-.filters .tab{white-space:nowrap;font-size:clamp(13px,1.1vw,14px);padding:10px 0;min-height:44px;text-align:center;overflow:hidden;text-overflow:ellipsis}
+.filters{display:flex;gap:0;padding:0;margin:0 0 4px;border-bottom:1px solid var(--line);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.filters::-webkit-scrollbar{display:none}.filters.more{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 48px),transparent)}
+.filters .tab{flex:1 0 auto;white-space:nowrap;font-size:clamp(13px,1.1vw,14px);padding:10px 14px;min-height:44px;text-align:center}
 .chip{border:1px solid var(--hair);background:var(--panel);color:var(--ink);border-radius:9999px;padding:8px 16px;font:500 14px/1.5 var(--body);min-height:40px;cursor:pointer}
 .chip:hover{border-color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--onprimary)}
@@ -95,6 +97,62 @@ a{color:var(--ink);text-underline-offset:3px;font-weight:500}
 .setupnote b{color:var(--ink)}
 .setupnote p{margin:0}
 .setupnote ol{margin:4px 0 6px;padding-left:1.4em}
+
+/* Mission layer */
+*,*::before,*::after{border-radius:0!important}
+::selection{background:#f0f0fa;color:#000}
+body{background:#000;color:var(--ink)}
+header{background:#000;border-bottom:1px solid var(--line)}
+header h1,.dlghead h2,.dh h2,.pane h3,#srcBody h3{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.01em}
+header h1{font-size:clamp(34px,5.5vw,76px);line-height:1.1}
+header p{color:var(--body-ink);font-weight:400}
+.stats{color:var(--mute);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.stats b,.score b{font-family:var(--display);font-weight:600;color:var(--ink);letter-spacing:0}
+.statbtn span{text-decoration-color:var(--line)}.statbtn:hover span{color:var(--ink);text-decoration-color:var(--ink)}
+.dh h2{font-size:clamp(22px,2.2vw,28px);line-height:1.25}
+.pane h3{font-size:20px;line-height:1.25}
+.pane,.doc{color:var(--body-ink)}
+.score span,.fact small,.steps li,.steps small,.addf label,.dh .co,.job .co,.row,.note{letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:500;color:var(--mute)}
+.dh .co,.job .co{font-size:12px;letter-spacing:.08em}
+.row span:first-child{color:var(--ink)}
+.steps li.on{color:var(--ink)}
+#list{background:#000;border-right:1px solid var(--line)}
+@media(max-width:860px){#list{border-right:0;border-bottom:1px solid var(--line)}}
+.job{background:var(--panel)}.job:hover{background:var(--hover);box-shadow:inset 0 0 0 1px var(--line)}.job[aria-current=true]{background:var(--hover);box-shadow:inset 0 0 0 1px var(--ink)}
+.job h3{font-weight:500;color:var(--ink)}
+.dock{background:#000;border-top:1px solid var(--line)}
+.fact{background:transparent;border-top:1px solid var(--line);padding:16px 16px 4px 0}.fact div{color:var(--ink)}
+.tab{font:500 13px/1.2 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.filters .tab{font-size:12px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.btn{font:500 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;padding:16px 26px;min-height:48px;background:transparent;color:var(--ink);border:1px solid rgba(240,240,250,.7);transition:background .25s,color .25s}
+.btn:hover{background:var(--ink);color:#000}
+.btn.go{background:transparent;color:var(--ink)}.btn.go::after{content:"\2192";margin-left:14px;font-size:15px;letter-spacing:0}
+.btn.go:hover{background:var(--ink);color:#000;opacity:1}
+.btn:disabled,.btn:disabled:hover{opacity:.4;background:transparent;color:var(--ink)}
+.btn.ok{background:transparent;color:var(--ink);border-color:var(--line)}
+.dockrow #runSearch,.add summary{min-height:44px;padding:10px 12px;font:500 12px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.dockrow #runSearch::after{margin-left:10px}
+.add summary{color:var(--ink);border:1px solid var(--line)}.add summary:hover{background:var(--ink);color:#000;border-color:var(--ink)}
+.pane h3{color:var(--ink)}
+.statbtn{text-transform:inherit;letter-spacing:inherit}
+.chip,.doc h4 button{font:500 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.chip:hover,.doc h4 button:hover:not(:disabled){background:var(--ink);color:#000;border-color:var(--ink)}
+.chip[aria-pressed=true],.doc h4 .pdfb{background:transparent;color:var(--ink);border-color:rgba(240,240,250,.7)}
+.tag,#srcBody .yield{background:rgba(240,240,250,.08);color:var(--body-ink);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px}
+.tag.ok,#srcBody .yield.hi{background:rgba(240,240,250,.08);color:var(--ink)}
+.tag.warn{background:transparent;color:var(--ghost);box-shadow:inset 0 0 0 1px var(--line)}
+.mini i{background:var(--line)}.mini i.on{background:var(--ink)}.mini.warn i.on{background:var(--ghost)}
+.doc{background:var(--panel);border:1px solid var(--line)}
+.doc h4{color:var(--ink);font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.lock{background:transparent;color:var(--ink);border-left:2px solid #ffe14d}
+.addmsg.warn{color:var(--ink)}.addmsg.ok{color:var(--body-ink)}
+input,textarea,select,.srch input,.addf input{background:transparent!important;color:var(--ink);border:1px solid var(--line)!important}
+input:focus-visible,textarea:focus-visible,select:focus-visible,.srch input:focus-visible,.addf input:focus-visible{border-color:var(--ink)!important;outline:none}
+input::placeholder,textarea::placeholder{color:var(--ghost)}
+.addf{background:var(--panel);border:1px solid var(--line)}
+#srcDlg{background:#000;color:var(--ink);border:1px solid var(--line)}#srcDlg::backdrop{background:rgba(0,0,0,.75)}.dlghead{background:#000}
+a{color:var(--ink)}
+.btn:focus-visible,.job:focus-visible,.tab:focus-visible,.chip:focus-visible,select:focus-visible,.doc h4 button:focus-visible,.add summary:focus-visible,.statbtn:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 </style></head><body>
 <header><div><h1>Job hunt board</h1><p id="sub">Your ranked shortlist. Open a job to read it, draft the application, or prep the interview.</p></div>
 <div class="hright"><div class="stats"><div><b id="sApp">0</b>applied</div><div><b id="sTop">0</b>score 75+</div><div><b id="sN">0</b>jobs</div><button class="statbtn" id="srcBtn" type="button" aria-haspopup="dialog" title="See the boards I scan"><b id="sSrc">–</b><span>sources</span></button></div></div></header>
@@ -151,9 +209,10 @@ const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'shor
 function statusOf(w){w=w||{};if(w.skippedOn)return 'Not interested';if(w.rejectedOn)return 'Rejected';if(w.offerOn)return 'Offer';if(w.interviewOn)return 'Interviewing';if(w.appliedOn||w.status==='Applied')return 'Applied';if(w.cv)return 'Application drafted';return 'New'}
 const LIVE=['Applied','Interviewing','Offer'];
 const STEPS=[['draftedOn','Drafted'],['appliedOn','Applied'],['interviewOn','Interview'],['offerOn','Offer']];
-const FILTERS=[['pending','Pending'],['active','Drafted'],['applied','Applied'],['closed','Closed'],['all','All']];
-function inFilter(j){const w=work[j.id]||{};const S0=statusOf(w),closed=S0==='Not interested'||S0==='Rejected';if(filter==='closed')return closed;if(closed)return false;if(filter==='pending')return statusOf(w)==='New';if(filter==='top')return j.score>=75;if(filter==='local')return String(j.location||'').toLowerCase().includes(CONFIG.location.split(',')[0].trim().toLowerCase());if(filter==='applied')return LIVE.includes(statusOf(w));if(filter==='active')return statusOf(w)==='Application drafted';return true}
-function renderFilters(){$('#filters').innerHTML=FILTERS.map(([k,l])=>`<button class="tab" role="tab" data-f="${k}" aria-selected="${filter===k}">${l}</button>`).join('')}
+const FILTERS=[['pending','Pending'],['active','Drafted'],['applied','Applied'],['interviewing','Interviewing'],['closed','Closed'],['all','All']];
+function inFilter(j){const w=work[j.id]||{};const S0=statusOf(w),closed=S0==='Not interested'||S0==='Rejected';if(filter==='closed')return closed;if(closed)return false;if(filter==='pending')return statusOf(w)==='New';if(filter==='top')return j.score>=75;if(filter==='local')return String(j.location||'').toLowerCase().includes(CONFIG.location.split(',')[0].trim().toLowerCase());if(filter==='applied')return LIVE.includes(statusOf(w));if(filter==='interviewing')return statusOf(w)==='Interviewing';if(filter==='active')return statusOf(w)==='Application drafted';return true}
+function renderFilters(){$('#filters').innerHTML=FILTERS.map(([k,l])=>`<button class="tab" role="tab" data-f="${k}" aria-selected="${filter===k}">${l}</button>`).join('');fadeFilters()}
+function fadeFilters(){const f=$('#filters');if(f)f.classList.toggle('more',f.scrollLeft+f.clientWidth<f.scrollWidth-2)}
 let query='';
 const hay=j=>[j.title,j.company,j.location,j.setup,j.source,j.summary,statusOf(work[j.id])].join(' ').toLowerCase();
 function renderList(){
@@ -329,6 +388,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
 document.addEventListener('input',e=>{if(e.target.id==='edTxt')editText=e.target.value;else if(e.target.id==='q'){query=e.target.value;renderList()}});
 $('#srcDlg').addEventListener('click',e=>{if(e.target.id==='srcDlg')e.target.close()});
 document.addEventListener('submit',e=>{if(e.target.id==='addForm'){e.preventDefault();addJob()}});
+$('#filters').addEventListener('scroll',fadeFilters,{passive:true});addEventListener('resize',fadeFilters);
 renderFilters();if(!CONFIG.setupDone)$('#setupNote').hidden=false;
 (async()=>{
   const C=window.claude;if(!C||!C.use){$('#jobs').innerHTML='<p class="empty">Open this page in Claude to load your shortlist.</p>';return}
