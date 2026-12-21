@@ -1,5 +1,5 @@
 ---
-description: Set up the Job hunt board. Asks your scan filters and location, fills search-queries.md and the board's CONFIG, then publishes the board.
+description: Set up the Job hunt board. Asks your scan filters and location, fills search-queries.md and the board's profile, publishes the board, then saves your scan filters to it.
 ---
 
 # /board-setup
@@ -44,15 +44,16 @@ Ask in this order, **one group at a time**, and wait for each answer. For anythi
 ## Write the answers
 
 1. **search-queries.md:** replace every placeholder. Rewrite the Priority categories from their target roles and domains. Delete query lines that no longer fit. Afterwards, `grep -n '{[A-Z_0-9]*}'` must print nothing.
-2. **Board CONFIG** (top of the script in `./board/index.html`): set `setupDone: true`, `name`, `fileName` (name without spaces), `location`, `remoteRegion`, `salaryFloor`, `targetRoles`, `domains`, `dealBreakers`, `excluded` (lowercase names).
-3. **Board PROFILE:** replace the sample "Alex Example" profile with the facts from `01-candidate-profile.md` and their CV. Facts only, no invented metrics. Show it to the user and get a yes before saving.
+2. **Board setup block** (top of the script in `./board/index.html`): set `setupDone: true` in `CONFIG`, and fill `WHO0` with their name, location, a one-line summary, languages, email, portfolio site and LinkedIn (leave a field empty rather than guess). The name also names their PDFs.
+3. **Board PROFILE:** replace the sample "Alex Example" profile with the facts from `01-candidate-profile.md` and their CV. Facts only, no invented metrics. Put target roles, domains, pay floor and deal-breakers on the one `Target:` line, and keep the lines that start with `Experience`, `Skills` and `Rules`: the board's Settings splits the profile at them. Show it to the user and get a yes before saving.
 4. Show the user a short summary of the filters and ask them to confirm.
 
 ## Publish
 
 1. Publish `./board/index.html` as a Claude artifact with the `sample`, `db` and `downloads` capabilities.
-2. Write `meta/sources` to its database: the boards from Search Sites as `groups`, the scan filters as plain sentences in `filters`, today's date in `updated`.
+2. Write `meta/sources` to its database: the boards from Search Sites as `groups`, the scan filters as plain sentences in `filters`, today's date in `updated` (written like `21 Dec 2026`), and the location and company rules in `rules`:
+   `{city, country, remoteFrom[], offices[], relocate, skip[]}`. `remoteFrom` lists where remote jobs may hire from, as country names in English or `EU`, `Europe`, `EMEA`, `Anywhere`. `offices` lists the main city of each area they'd commute to. `relocate` is true only if they'd move for a job. `skip` lists company names they never want to see. The board flags jobs that break these rules and deletes scanned jobs that fail them, so get them right; the user can change them later in Settings › Scan filters.
 3. Add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
 4. Tell the user the board's link and that `/scrape`, followed by "sync the results to the board", fills it.
 
-To change filters later, the user runs `/board-setup` again. Ask only about the parts they want to change, then update both files and `meta/sources`.
+To change filters later, the user runs `/board-setup` again, or edits them in the board's Settings. On a re-run, ask only about the parts they want to change, then update both files and `meta/sources`, keeping any of its fields you didn't change. If `meta/profile` exists, the user edited their profile in Settings and the board uses that instead of PROFILE. Don't overwrite it: tell them to make the change in Settings.

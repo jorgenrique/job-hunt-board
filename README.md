@@ -1,6 +1,6 @@
 # Job hunt board
 
-A ranked job shortlist for designers, built as a Claude artifact. Each job opens to its ad, a fit score with pros and cons, and three buttons: **draft a tailored CV and cover letter** (with a built-in reviewer pass), **prep the interview**, and **download PDFs**. Scans fill it from general job boards such as LinkedIn and Wellfound.
+A ranked job shortlist for designers, built as a Claude artifact. Each job opens to its ad, two fit scores (would you take it, and would they shortlist you) with pros and cons, and three buttons: **draft a tailored CV and cover letter** (with a built-in reviewer pass), **prep the interview**, and **download PDFs**. You track each application from draft to offer, keep the contacts you have at each company, and see your funnel in **Analytics**. **Settings** holds your profile, your scan filters and, if you import them, your LinkedIn connections. On a phone it shows the list or one job at a time. Scans fill it from general job boards such as LinkedIn and Wellfound.
 
 It's built on **[ai-job-search](https://github.com/MadsLorentzen/ai-job-search)** by Mads Lorentzen, which does the scraping, ranking and profile setup in Claude Code. `install.sh` fetches it for you. This repo adds:
 
@@ -70,11 +70,11 @@ Claude reads the profile `/setup` made, then asks you what's missing, one group 
 - **Limits:** pay floor, how old a posting can be, companies to exclude, deal-breakers
 - **Sources:** your local job board, working languages, any boards to add
 
-It writes your answers into `search-queries.md` and the board's CONFIG and PROFILE (you approve the profile first), publishes the board as a Claude artifact, and saves the board's link in `CLAUDE.md`. Run it again any time to change a filter.
+It writes your answers into `search-queries.md` and the board's profile (you approve the profile first), publishes the board as a Claude artifact, saves where you live, the work setups you accept and the companies you skip in the board's **Settings › Scan filters**, and saves the board's link in `CLAUDE.md`. Run it again any time to change a filter, or change your profile and filters in the board's Settings.
 
 ### Publishing by hand instead
 
-If you'd rather not use `/board-setup`: edit CONFIG and PROFILE at the top of `job-hunt-board/ai-job-search/board/index.html` (the shipped values belong to a made-up "Alex Example"), set `setupDone: true` so the board stops asking you to run `/board-setup`, replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `sample`, `db` and `downloads` capabilities, and add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
+If you'd rather not use `/board-setup`: edit WHO0 and PROFILE at the top of `job-hunt-board/ai-job-search/board/index.html` (the shipped values belong to a made-up "Alex Example"), set `setupDone: true` in CONFIG so the board stops asking you to run `/board-setup`, replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `sample`, `db` and `downloads` capabilities, and add `Job hunt board artifact: <slug>` to `CLAUDE.md`. Then open the board's **Settings › Scan filters** and fill in where you live, the work setups you accept and the companies you skip.
 
 ## 4. Fill it
 
@@ -84,11 +84,11 @@ From `job-hunt-board/`, run `./start.sh`, then:
 /scrape
 ```
 
-then ask *"sync the results to the board"*. The `board-sync` skill applies the filters, skips duplicates, checks each role is still open, scores it, and writes it in. You can also paste any job link into **+ Add a job by link** on the board.
+then ask *"sync the results to the board"*. The `board-sync` skill applies the filters, skips duplicates, checks each role is still open, scores it, and writes it in. You can also add any job by its link, with **Add jobs › Add manually** on the board: Claude looks up the ad and ranks it.
 
 ## Privacy
 
-Your profile, drafts and statuses live in your own artifact's database and in `job-hunt-board/ai-job-search/`, which is excluded from git. Nothing in this repo is personal: the jobs, profile and companies are fake. Edit the board in `ai-job-search/board/`, never the template in `board/`.
+Your profile, drafts and statuses live in your own artifact's database and in `job-hunt-board/ai-job-search/`, which is excluded from git. If you import your LinkedIn connections in Settings, the board keeps their names, companies, positions and profile links in that database, never their email addresses. Nothing in this repo is personal: the jobs, profile and companies are fake. Edit the board in `ai-job-search/board/`, never the template in `board/`.
 
 ## Notes on the sources
 
