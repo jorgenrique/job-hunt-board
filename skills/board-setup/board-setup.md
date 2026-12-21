@@ -50,7 +50,7 @@ Ask in this order, **one group at a time**, and wait for each answer. For anythi
 
 ## Publish
 
-1. Publish `./board/index.html` as a Claude artifact with the `sample`, `db` and `downloads` capabilities.
+1. Publish `./board/index.html` as a Claude artifact, then declare its capabilities as `{"db":{},"downloads":{},"sample":{"webSearch":true}}`. Web search lets the board find and rank the ad when the user adds a job by its link.
 2. Write `meta/sources` to its database: the boards from Search Sites as `groups`, the scan filters as plain sentences in `filters`, today's date in `updated` (written like `21 Dec 2026`), and the location and company rules in `rules`:
    `{city, country, remoteFrom[], offices[], relocate, skip[]}`. `remoteFrom` lists where remote jobs may hire from, as country names in English or `EU`, `Europe`, `EMEA`, `Anywhere`. `offices` lists the main city of each area they'd commute to. `relocate` is true only if they'd move for a job. `skip` lists company names they never want to see. The board flags jobs that break these rules and deletes scanned jobs that fail them, so get them right; the user can change them later in Settings › Scan filters.
 3. Add `Job hunt board artifact: <slug>` to `CLAUDE.md`.
