@@ -74,7 +74,7 @@ It writes your answers into `search-queries.md` and the board's profile (you app
 
 ### Publishing by hand instead
 
-If you'd rather not use `/board-setup`: edit WHO0 and PROFILE at the top of `job-hunt-board/ai-job-search/board/index.html` (the shipped values belong to a made-up "Alex Example"), set `setupDone: true` in CONFIG so the board stops asking you to run `/board-setup`, replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `sample`, `db` and `downloads` capabilities, and add `Job hunt board artifact: <slug>` to `CLAUDE.md`. Then open the board's **Settings › Scan filters** and fill in where you live, the work setups you accept and the companies you skip.
+If you'd rather not use `/board-setup`: edit WHO0 and PROFILE at the top of `job-hunt-board/ai-job-search/board/index.html` (the shipped values belong to a made-up "Alex Example"), set `setupDone: true` in CONFIG so the board stops asking you to run `/board-setup`, replace the `{PLACEHOLDERS}` in `search-queries.md`, ask Claude to *"publish this file as an artifact"* with the `db` and `downloads` capabilities and `sample` with web search on (`{"db":{},"downloads":{},"sample":{"webSearch":true}}`; without web search, a job added by its link can't be looked up and ranked until you paste its ad), and add `Job hunt board artifact: <slug>` to `CLAUDE.md`. Then open the board's **Settings › Scan filters** and fill in where you live, the work setups you accept and the companies you skip.
 
 ## 4. Fill it
 
