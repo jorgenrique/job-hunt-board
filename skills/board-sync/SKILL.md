@@ -23,14 +23,16 @@ jobs into it without touching anything the user has done on the board.
 
 | Path | Who writes it | What it holds |
 |---|---|---|
-| `jobs/<id>` | scans and this skill | `rank, score, title, company, location, setup, salary, source, posted, scanned, url, flag, summary, pros[], cons[], description` |
-| `jobs/my-<id>` | the user, with "Add a job by link" | same fields plus `mine: true` |
-| `work/<id>` | **the user only** | status, dates, ad text, CV and cover-letter drafts, review, interview prep |
-| `meta/sources` | this skill | `{intro, updated, groups[{name, note, items[{name, url, yield, note}]}], filters[]}`, shown in the "Where I look" dialog |
+| `jobs/<id>` | scans and this skill | `rank, score, shortlist, slNote, slBy, mustHaves[{req, status, evidence}], title, company, location, setup, place{remote, remoteFrom[], offices[]}, salary, source, posted, scanned, url, flag, summary, pros[], cons[], description` |
+| `jobs/my-<id>` | the user, with Add jobs › Add manually | same fields plus `mine: true` and `added` |
+| `work/<id>` | **the board only** | status, dates, ad text, CV and cover-letter drafts, review, interview prep, contacts |
+| `meta/sources` | `/board-setup`, this skill and the board's Settings | `{intro, updated, groups[{name, note, items[{name, url, yield, note}]}], filters[], rules{city, country, remoteFrom[], offices[], relocate, skip[]}, rulesUpdated}`, shown in Settings › Sources and Scan filters |
+| `meta/profile`, `meta/connections`, `meta/conn-*`, `meta/connAuto` | **the board only** | profile edits from Settings, and imported LinkedIn connections |
 
 ## Rules
 
-1. **Never write to `work/`.** It holds the user's drafts and statuses.
+1. **Never write to `work/`** or to the board-only `meta/` docs above. They hold the
+   user's drafts, statuses, contacts, profile edits and connections.
 2. **Never delete or overwrite `jobs/my-*` docs.** The user added those by hand.
 3. **Skip duplicates.** Before writing, `db_list` `jobs/` and compare normalised URLs
    (lowercase host without `www.`, path without trailing slash, no query string;
@@ -38,15 +40,26 @@ jobs into it without touching anything the user has done on the board.
 4. **Check the role is still open.** Open the company's own ad (not the aggregator)
    and confirm it hasn't closed. Aggregators keep closed roles for weeks.
 5. **Apply the scan filters** in `.claude/skills/job-scraper/search-queries.md`
-   (titles, locations, date, excluded companies) before scoring.
-6. **Score against the profile** (0-100, see `04-job-evaluation.md`). Set `rank` by
-   score across all jobs, highest first. Use `flag` for short warnings such as
-   `Stretch`, `Below pay floor`, `US-only`, `date unknown`.
+   (titles, date) and the location and company rules in `meta/sources.rules` before
+   scoring. Record `place` for every job: `remote` is true only if the whole job can
+   be done remotely, `remoteFrom` lists where remote hires may live as the ad states
+   it (country names in English, or `EU`, `Europe`, `EMEA`, `Anywhere`; empty if the
+   ad doesn't say), `offices` lists the main city of each office the job is tied to.
+   The board deletes scanned jobs that break the rules, so skip them here.
+6. **Score against the profile** (see `04-job-evaluation.md`), twice: `score` (0-100,
+   would they take this job) and `shortlist` (0-100, would a screener pass their CV:
+   0 if the location rules rule it out; otherwise mostly the share of the ad's
+   must-haves their profile backs). List 4-8 `mustHaves`, each `Backed`, `Partly` or
+   `Missing` with the evidence, plus a one-sentence `slNote` and `slBy` (who scored
+   it and when). Set `rank` by `score` across all jobs, highest first. Use `flag` for
+   short warnings such as `Stretch`, `Below pay floor`, `US-only`, `date unknown`.
 7. **Ids:** a short slug such as `<company>-<title>` in lowercase with dashes.
-   `scanned` is today's date (YYYY-MM-DD). `source` is the board name.
+   Write dates like `21 Dec 2026`: `scanned` is today, `posted` is the ad's date if
+   it states one. The board reads that form. `source` is the board name.
 8. **Sample jobs** are built into the board and only show while `jobs/` is empty and `setupDone` is false. They are never in the database, so there's nothing to remove. If the user drafted anything on a sample, delete its `work/sample-*` doc the first time you write real jobs.
-9. **Sources dialog:** when you add or drop a board in `search-queries.md`, rewrite
-   `meta/sources` to match and set `updated` to today.
+9. **Sources list:** when you add or drop a board in `search-queries.md`, rewrite
+   `groups` in `meta/sources` to match and set `updated` to today. Keep its `rules`
+   and `filters` as they are: the user may have changed them in Settings.
 
 ## Steps
 

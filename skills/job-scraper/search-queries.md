@@ -4,7 +4,7 @@
 
 ## Your settings
 
-**Run `/board-setup` in Claude Code to fill these in.** Claude asks you each question, reads what `/setup` already put in CLAUDE.md, and replaces every `{PLACEHOLDER}` in this file and in the board's CONFIG. Don't edit by hand unless you want to.
+**Run `/board-setup` in Claude Code to fill these in.** Claude asks you each question, reads what `/setup` already put in CLAUDE.md, and replaces every `{PLACEHOLDER}` in this file, and saves your location and company rules in the board's Settings › Scan filters. Don't edit by hand unless you want to.
 
 | Placeholder | What it means |
 |---|---|
