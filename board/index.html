@@ -137,7 +137,7 @@ details>summary{cursor:pointer}
 /* documents */
 .doc{background:var(--panel);border:1px solid var(--line);padding:var(--s5);margin:var(--s3) 0;white-space:pre-wrap;font-size:var(--fs-sm);color:var(--body-ink)}
 .doc h4{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);margin:0 0 var(--s3);color:var(--ink);white-space:normal}
-.doc h4 span{display:flex;gap:var(--s2);flex-wrap:wrap}
+.doc h4 span{flex:none;display:flex;gap:var(--s2);flex-wrap:wrap}
 .doc h4 button{cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:500}
 .doc h4 button:hover:not(:disabled){background:var(--ink);color:#000;border-color:var(--ink)}
 .doc h4 .pdfb:not(:disabled){background:var(--ink);color:#000;border-color:var(--ink)}
@@ -243,6 +243,7 @@ body.mjob #detail{padding-bottom:calc(var(--h) + var(--s7))}
 .mbar{position:sticky;top:0;z-index:15;display:flex;align-items:center;justify-content:space-between;margin:calc(-1*var(--s6)) calc(-1*var(--gut)) var(--s5);padding:var(--s1);background:var(--bg);border-bottom:1px solid var(--line)}
 .mbar .hlink{min-height:44px;padding:0 var(--s3) 0 var(--s2);color:var(--ink)}.mbar svg{width:20px;height:20px}.mpos{display:flex;align-items:center}.mpos .lbl{padding:0 var(--s4) 0 var(--s1)}
 .mbar .ib{display:inline-flex;align-items:center;justify-content:center;width:36px;height:44px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}.mbar .ib:disabled{opacity:.3;cursor:default}
+.doc h4{flex-direction:column;align-items:stretch;gap:var(--s3)}.doc h4 button{flex:1 1 auto}
 .dh>.cta{position:fixed;left:0;right:0;bottom:0;z-index:20;justify-self:stretch;display:flex;flex-wrap:nowrap;gap:var(--s2);margin:0;padding:var(--s3) var(--gut) max(var(--s4),env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .dh>.cta .btn{flex:1 1 0;padding:0 var(--s2);letter-spacing:.06em;white-space:normal;line-height:1.2}
 .dh>.cta .btn:not(.go){border-color:var(--edge);font:500 var(--fs-sm)/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}.dh>.cta .btn:not(.go):hover{border-color:var(--ink)}
@@ -365,7 +366,7 @@ function docBlock(title,key,text){const exp=['cv','cover','cv0','cover0'].includ
   const ed=(key==='cv'||key==='cover');
   if(ed&&editing===key)return `<div class="doc"><h4>${esc(title)}<span><button data-save="${key}">Save</button><button data-cancel="1">Cancel</button></span></h4><textarea class="ed" id="edTxt">${esc(editText)}</textarea></div>`;
   const note=n?`<p class="lock">${n} open check${n>1?'s':''} highlighted in yellow. Resolve ${n>1?'them':'it'} (edit the text, or comment and Claude will update it) to unlock ${pdf?'Download PDF and ':''}Copy.</p>`:'';
-  return `<div class="doc"><h4>${esc(title)}<span>${ed?`<button data-edit="${key}">Edit</button>`:''}${pdf}<button data-copy="${key}"${lock}>Copy</button></span></h4>${note}${(key==='review'||key==='prep')?`<div class="md" data-k="${key}">${mdHtml(noNick(text))}</div>`:`<div data-k="${key}">${hl(noNick(text))}</div>`}</div>`}
+  return `<div class="doc"><h4>${esc(title)}<span>${ed?`<button data-edit="${key}">Edit</button>`:''}<button data-copy="${key}"${lock}>Copy</button>${pdf}</span></h4>${note}${(key==='review'||key==='prep')?`<div class="md" data-k="${key}">${mdHtml(noNick(text))}</div>`:`<div data-k="${key}">${hl(noNick(text))}</div>`}</div>`}
 function renderDetail(){
   const j=jobs.find(x=>x.id===cur);if(!j){$('#detail').innerHTML='<p class="empty">Pick a job on the left.</p>';document.body.classList.remove('mjob');return}
   const w=work[j.id]||{};
